@@ -1,0 +1,27 @@
+name: 取数·零散之二
+on:
+  workflow_dispatch:
+  push: { branches: [main], paths: ['.github/workflows/misc.yml', 'tools/qushu/misc.py'] }
+permissions: { contents: write }
+jobs:
+  one:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { f: [people, people_top, uis, nces, wikisource, ngram, yearbook] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb numpy --break-system-packages && cd tools/qushu && timeout 2400 python3 misc.py ${{ matrix.f }} || true
+      - uses: actions/upload-artifact@v4
+        with: { name: "misc-${{ matrix.f }}", path: tools/qushu/out/misc, retention-days: 5, if-no-files-found: ignore }
+  save:
+    needs: one
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: got }
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv got /tmp/got; git checkout -q --orphan raw-misc; git rm -rfq .; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +
+          mv /tmp/got misc; git add -A; git commit -qm "零散来源 $(date -u +%F)"; git push -f origin raw-misc

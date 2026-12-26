@@ -4,12 +4,12 @@ on:
   push: { branches: [main], paths: ['.github/workflows/lun.yml', 'tools/qushu/lun*.py', 'tools/qushu/wikidoi.py'] }
 permissions: { contents: write }
 concurrency: { group: lun, cancel-in-progress: true }
-env: { LIMIT: "${{ inputs.limit || vars.LIMIT || '1' }}", SHARDS: '18' }
+env: { LIMIT: "${{ inputs.limit || vars.LIMIT || '0' }}", SHARDS: '18' }
 jobs:
   wiki:
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    strategy: { fail-fast: false, max-parallel: 3, matrix: { l: [zh] } }
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { l: [en, zh, de, fr, es, ja, ru] } }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q duckdb numpy pandas pyarrow --break-system-packages && cd tools/qushu && python3 wikidoi.py ${{ matrix.l }}

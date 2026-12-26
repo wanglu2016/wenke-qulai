@@ -70,10 +70,13 @@ def ngram():
     json.dump(r, open(O / 'ngram.json', 'w'), ensure_ascii=False)
 def yearbook():
     # 中国统计年鉴“普通本、专科分学科学生数”“图书出版”等表：先把每年的目录页存下
-    for y in range(1999, 2027):
-        for u in (f'https://www.stats.gov.cn/sj/ndsj/{y}/left.htm', f'https://www.stats.gov.cn/sj/ndsj/{y}/lefte.htm', f'https://www.stats.gov.cn/sj/ndsj/{y}/indexch.htm', f'https://www.stats.gov.cn/sj/ndsj/yearbook{y}_c/indexC.htm', f'https://www.stats.gov.cn/yearbook{y}_c/indexC.htm'):
-            try: b = get(u, tries=1, timeout=60); (O / f'nj_{y}_{u.rsplit("/", 1)[1]}').write_bytes(b); print(y, u, len(b))
-            except Exception as e: print(y, u.rsplit('/', 1)[1], str(e)[:60])
+    import concurrent.futures as cf
+    def one(a):
+        y, u = a
+        try: b = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=25).read(); (O / f'nj_{y}_{u.rsplit("/", 1)[1]}').write_bytes(b); print(y, u, len(b), flush=True)
+        except Exception as e: print(y, u, str(e)[:60], flush=True)
+    L = [(y, u) for y in range(1999, 2027) for u in (f'https://www.stats.gov.cn/sj/ndsj/{y}/left.htm', f'https://www.stats.gov.cn/sj/ndsj/{y}/indexch.htm', f'https://www.stats.gov.cn/yearbook{y}_c/indexC.htm', f'https://www.stats.gov.cn/yearbook/{y}/indexC.htm')]
+    with cf.ThreadPoolExecutor(6) as ex: list(ex.map(one, L))
 if __name__ == '__main__':
     J = {f.__name__: f for f in (people, people_top, uis, nces, wikisource, ngram, yearbook)}
     for n in (sys.argv[1:] or J): job(J[n])
