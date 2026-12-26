@@ -1,0 +1,16 @@
+name: 收取
+on: { push: { branches: [main], paths: ['.github/workflows/shou.yml'] } }
+permissions: { contents: write, actions: read }
+jobs:
+  shou:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: got, run-id: 51973254568, github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { path: got, run-id: 51970879253, github-token: "${{ github.token }}" }
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv got /tmp/got; git checkout -q --orphan raw-shi; git rm -rfq .; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +
+          mv /tmp/got shi; git add -A; git commit -qm "零散来源"; git push -f origin raw-shi
