@@ -3,7 +3,7 @@ from common import *
 A, B, O = Path('in1'), Path('in2'), Path('out'); O.mkdir(exist_ok=True); t = {}; K = {'ex': [], 'im': []}
 for p in sorted(B.glob('**/l2_*.npz')):
     x = np.load(p)
-    for k in ('fin', 'fout', 'age'): t[k] = t.get(k, 0) + x[k]
+    for k in ('fin', 'fout', 'age', 'fx'): t[k] = t.get(k, 0) + x[k]
     for k in K: K[k].append((x[k + 'k'], x[k + 'v']))
 np.savez_compressed(O / 'l2.npz', **{k: v.astype(np.int32) for k, v in t.items()})
 T = {r[0]: r for r in json.load(open(next(A.glob('**/titles.json'))))['titles']}; R = {}
