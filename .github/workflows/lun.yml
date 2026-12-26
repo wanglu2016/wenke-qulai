@@ -1,0 +1,72 @@
+name: 取数·论文
+on:
+  workflow_dispatch: { inputs: { limit: { description: '每组只读几个文件（0 = 全部）', default: '0' } } }
+  push: { branches: [main], paths: ['.github/workflows/lun.yml', 'tools/qushu/lun*.py', 'tools/qushu/wikidoi.py'] }
+permissions: { contents: write }
+concurrency: { group: lun, cancel-in-progress: true }
+env: { LIMIT: "${{ inputs.limit || vars.LIMIT || '1' }}", SHARDS: '18' }
+jobs:
+  wiki:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { l: [zh] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb numpy pandas pyarrow --break-system-packages && cd tools/qushu && python3 wikidoi.py ${{ matrix.l }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "wiki-${{ matrix.l }}", path: tools/qushu/out, retention-days: 5 }
+  first:
+    needs: wiki
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy: { fail-fast: false, matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'wiki-*', path: tools/qushu/in }
+      - run: pip install -q duckdb numpy --break-system-packages && cd tools/qushu && python3 lun1.py ${{ matrix.i }} $SHARDS
+      - uses: actions/upload-artifact@v4
+        with: { name: "l1-${{ matrix.i }}", path: tools/qushu/out, retention-days: 3, compression-level: 1 }
+  merge:
+    needs: first
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'l1-*', path: tools/qushu/in1 }
+      - run: pip install -q duckdb numpy --break-system-packages && cd tools/qushu && python3 lun_he.py
+      - uses: actions/upload-artifact@v4
+        with: { name: lmerged, path: tools/qushu/out, retention-days: 3, compression-level: 1 }
+  second:
+    needs: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy: { fail-fast: false, matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: lmerged, path: tools/qushu/in }
+      - run: pip install -q duckdb numpy --break-system-packages && cd tools/qushu && python3 lun2.py ${{ matrix.i }} $SHARDS
+      - uses: actions/upload-artifact@v4
+        with: { name: "l2-${{ matrix.i }}", path: tools/qushu/out, retention-days: 3 }
+  finish:
+    needs: second
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: lmerged, path: tools/qushu/in1 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'l2-*', path: tools/qushu/in2 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'wiki-*', path: tools/qushu/in3 }
+      - run: pip install -q duckdb numpy --break-system-packages && cd tools/qushu && python3 lun_end.py && cp in3/*/wiki_*.json out/ || true
+      - uses: actions/upload-artifact@v4
+        with: { name: lun, path: tools/qushu/out, retention-days: 5 }
+      - name: 存到 raw-lun 分支
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv tools/qushu/out /tmp/lun; git checkout -q --orphan raw-lun; git rm -rfq . ; find . -maxdepth 1 ! -name .git ! -name . -exec rm -rf {} +
+          mv /tmp/lun lun; git add -A; git commit -qm "论文 $(date -u +%F)"; git push -f origin raw-lun
