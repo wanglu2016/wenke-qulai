@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>水质｜文科去来</title>
+<meta name="description" content="独著、合作、语言、图书、经费、旧书：文科怎样干活，七十五年里变了没有。引文越旧，文史哲占得越多。"><meta property="og:title" content="水质｜文科去来"><meta property="og:description" content="独著、合作、语言、图书、经费、旧书：文科怎样干活，七十五年里变了没有。引文越旧，文史哲占得越多。"><meta property="og:image" content="https://wanglu2016.github.io/wenke-qulai/assets/preview.jpg"><meta name="theme-color" content="#e3e8e6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/app.css"></head>
+<body data-p="shuizhi">
+<main>
+<section class="wrap yin"><h2>文科正变得像理科，<br>除了最深的那一层。</h2>
+<div><p>水位和流量之外，水文站还要测水质：清不清，咸不咸，流得急不急。文科的水质，可以看它怎样干活：一个人写还是一群人写，写论文还是写书，用英文还是用自己的话，有没有人出钱，翻的是新书还是旧书。</p>
+<p>下面六张小图，每张三条线。红是文史哲，蓝是社会科学，黑是理工农医。看蓝线从哪一条旁边，走到了哪一条旁边。</p></div></section>
+
+<section class="wrap zhang"><h2>六项指标</h2>
+<p class="jue">社会科学已经走到半路，文史哲才刚刚挪步。</p>
+<div class="li"><span><i class="k0"></i>文史哲</span><span><i class="k1"></i>社会科学</span><span><i class="k2"></i>理工农医</span></div>
+<div class="duo" id="liu"></div>
+<div class="wen"><div class="zheng"><p>1950 年，八成的社科文章是一个人写的，和文史哲一模一样。如今只剩不到四成。理工农医早就是团队的事，三篇里有一篇署六个名字以上。文史哲到今天仍有七成是独自写成的，2010 年一度到过八成六，最近才开始松动。</p>
+<p>钱也不一样。三分之一的理工论文写明了谁出钱，文史哲是二十三分之一。这可以说是冷落，也可以说是自由：没有人出钱，也就没有人催着要结果。</p>
+<p>语言走了相反的方向。理工农医几乎只剩英文一种话，社科这四十年倒是越来越多用本国话写了，从八成五的英文退到七成。文史哲一直有三分之一以上不用英文。</p></div>
+<div class="zhu"><p>只计有 DOI 的成果，每点是前后三年合计，止于 2024 年。小语种和图书的登记率偏低，实际上文史哲的非英文比例和图书比例都应更高。“写明资助”以题录里登记了资助方为准，文科期刊常常不登记。</p></div></div></section>
+
+<section class="wrap zhang"><h2>深水</h2>
+<p class="jue">越往深处，水越红。</p>
+<div class="tu" id="shen"></div>
+<div class="wen"><div class="zheng"><p>把 2020 年以后写下的十亿条引文，按被引著作的年纪排队，从水面往下看。两年以内的新文章，文史哲只引了百分之一。五十年以上的，它占 8%。一百年以上的，占两成。两百年以上的，三成多。</p>
+<p>十亿条引文里，文史哲只有 2%，通往两百年前的那五万八千条却有三成多是它引的。再有两成是动植物学引的，那是给物种定名用的：按规矩，名字要追到最早命名的那一篇。除此以外，还肯下到江底去的人不多。</p></div>
+<div class="zhu"><p>只数 OpenAlex 能配上对的参考文献。古籍常以现代整理本的年份登记，所以真正引古书的次数比这里多得多，差额也多半在文史哲一边。</p></div></div></section>
+</main><div id="jie"></div>
+<script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script>
+document.getElementById('jie').outerHTML=JIE('shuizhi');
+(()=>{const z=D.zhi,xs=z.y.slice(0,75),Q=[['solo','独自写成','只有一位作者的比例',100,[0,25,50,75,100]],['big','六人以上合写','作者在六位以上的比例',40,[0,10,20,30,40]],['en','用英文写','已知语种的成果里英文的比例',100,[0,25,50,75,100]],['book','写成书','书与书中章节的比例',50,[0,10,20,30,40,50]],['fund','有人出钱','题录里写明资助方的比例',40,[0,10,20,30,40]],['age','翻多旧的书','参考文献的中位年龄',15,[0,5,10,15],' 年']];Q.forEach(q=>{const d=document.createElement('div');d.innerHTML=`<h3>${q[1]}</h3><p class="s">${q[2]}</p><div class="tu"></div>`;$('#liu').append(d);lines(d.lastChild,{xs,s:[0,1,2].map(g=>({n:GN[g].replace('会科学','科').replace('理工农医','理工'),c:C[g],v:z[q[0]][g].slice(0,75),w:2.8})),y1:q[3],yt:q[4],u:q[5]||'%',xt:[1950,1970,1990,2010],h:230,mr:66,label:q[2]})})})();
+draw('#shen',(el,w)=>{const S=D.shen,nar=w<620,rh=[40,44,48,54,60,68,78,90].map(v=>nar?v*.86:v),lw=nar?74:128,h=rh.reduce((a,b)=>a+b)+6,s=svg(el,w,h,'引文按年龄分层，三类学问各占几成');let y=0;const nm=['两年以内','三到五年','六到十年','十一到二十年','二十一到五十年','五十到一百年','一百到两百年','两百年以上'];S.forEach((r,i)=>{const H=rh[i],v=[r[3],r[4],r[5]];let x=lw;[0,1,2].forEach(j=>{const ww=(w-lw)*v[j]/100;E('rect',{x,y,width:ww+(j<2?.6:0),height:H+(i<7?.6:0),fill:C[j]},s);x+=ww});y+=H});ta(s,lw,0,w-lw,y);y=0;let pts=[];S.forEach((r,i)=>{const H=rh[i],x=lw+(w-lw)*r[3]/100;pts.push([x,y],[x,y+H]);const t=E('text',{x:lw-12,y:y+H/2+(nar?0:-1),'font-size':nar?12.5:15.5,'text-anchor':'end',fill:C[2]},s,nar?nm[i].replace('二十一到五十年','二十到五十'):nm[i]);E('text',{x:lw-12,y:y+H/2+15,'font-size':11.5,'text-anchor':'end',fill:HUI},s,nf(r[2])+(nar?'':'条'));const lab=r[3]<10?r[3].toFixed(1):Math.round(r[3]);E('text',{x:(w-lw)*r[3]/100>50?lw+12:x+8,y:y+H/2+6,'font-size':nar?14:18,fill:BAI,class:'kz'},s,(i>5?'文史哲 ':'')+lab+'%');if(i)E('line',{x1:lw,x2:w,y1:y,y2:y,stroke:BAI,'stroke-width':1,opacity:.5},s);const hit=E('rect',{x:lw,y,width:w-lw,height:H,fill:'transparent'},s);hov(hit,()=>`<b>${nm[i]}的著作</b>，被引 ${nf(r[2])}次<br>`+GN.map((g,j)=>`<i style="background:${C[j]}"></i>${g} ${r[3+j].toFixed(1)}%`).join('<br>'));y+=H});if(!nar){E('text',{x:w-18,y:30,'font-size':19,fill:BAI,class:'kz','text-anchor':'end'},s,'水面');E('text',{x:w-18,y:h-22,'font-size':19,fill:BAI,class:'kz','text-anchor':'end'},s,'江底')}});
+</script></body></html>

@@ -1,7 +1,6 @@
 name: 取数·论文
 on:
   workflow_dispatch: { inputs: { limit: { description: '每组只读几个文件（0 = 全部）', default: '0' } } }
-  push: { branches: [main], paths: ['.github/workflows/lun.yml', 'tools/qushu/lun*.py', 'tools/qushu/wikidoi.py'] }
 permissions: { contents: write }
 concurrency: { group: lun, cancel-in-progress: true }
 env: { LIMIT: "${{ inputs.limit || vars.LIMIT || '0' }}", SHARDS: '18' }

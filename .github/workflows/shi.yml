@@ -1,7 +1,6 @@
 name: 取数·零散
 on:
   workflow_dispatch:
-  push: { branches: [main], paths: ['.github/workflows/shi.yml', 'tools/qushu/misc.py', 'tools/qushu/loc.py', 'tools/qushu/schema.py'] }
 permissions: { contents: write }
 jobs:
   schema:

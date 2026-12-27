@@ -1,0 +1,45 @@
+/* 文科去来：拓片。纸是江灰，墨有三种：朱拓文史哲，蓝拓社科，墨拓理工农医。 */
+:root{--zhi:#e3e8e6;--tie:#f0f3f1;--mo:#20272a;--zhu:#a5382a;--lan:#24598c;--hui:#5c6866;--xian:#b9c3bf;--bai:#eef1f0;--ke:"ZhuqueKe","STFangsong","FangSong",serif;--hei:"NSC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--zhi);color:var(--mo);font:400 17px/1.9 var(--hei);overflow-x:hidden}
+[hidden]{display:none!important}a{color:inherit;text-decoration-color:var(--xian);text-underline-offset:.28em}a:hover{text-decoration-color:var(--zhu)}
+:focus-visible{outline:2px solid var(--zhu);outline-offset:3px}
+button,input{font:inherit;color:inherit}h1,h2,h3,p,figure{margin:0}
+.top{display:flex;align-items:baseline;gap:2.2rem;padding:1rem clamp(1rem,4vw,3.2rem) .85rem}
+.top .ming{font:400 1.55rem/1 var(--ke);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none}.top nav a{text-decoration:none;white-space:nowrap;padding:.15rem 0;border-bottom:3px solid transparent}
+.top nav a:hover{border-color:var(--xian)}.top nav a[aria-current]{border-color:var(--zhu)}
+.top .src{margin-left:auto;font-size:.86rem;color:var(--hui);white-space:nowrap}
+.shi{position:relative;background:var(--mo)}.shi svg{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(1rem,4vw,3.2rem)}
+.yin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.5rem 4rem;padding-top:3.2rem;padding-bottom:1rem}
+.yin h2{font:400 clamp(1.7rem,3vw,2.5rem)/1.5 var(--ke);text-wrap:balance}.yin p+p{margin-top:1em}
+.zhang{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 2.2rem;padding-top:5rem}
+.zhang>h2{writing-mode:vertical-rl;font:400 2.5rem/1.25 var(--ke);letter-spacing:.06em;grid-row:1/9;justify-self:start;align-self:start;position:sticky;top:1.5rem;max-height:92vh}
+.zhang>*{grid-column:2}.zhang>h2{grid-column:1}
+.jue{font:400 clamp(1.35rem,2.1vw,1.75rem)/1.62 var(--ke);max-width:32em;margin-bottom:1.5rem;text-wrap:pretty}
+.wen{display:grid;grid-template-columns:minmax(0,37em) minmax(0,1fr);gap:0 3.5rem;margin-top:1.6rem}.wen .zheng p+p{margin-top:1em}
+.zhu{font-size:.84rem;line-height:1.75;color:var(--hui)}.zhu p+p{margin-top:.6em}
+.tu{position:relative}.tu svg{display:block;width:100%;overflow:visible}.tu text,.shi text{font-family:var(--hei)}.tu .kz,.shi .kz{font-family:var(--ke)}
+.li{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;font-size:.9rem;margin-bottom:.7rem;color:var(--mo)}.li i{display:inline-block;width:.95em;height:.95em;margin-right:.45em;vertical-align:-.12em}
+.k0{background:var(--zhu)}.k1{background:var(--lan)}.k2{background:var(--mo)}
+.xz{display:inline-flex;justify-self:start;flex-wrap:wrap;gap:0;margin:0 1.2rem .9rem 0;border:1.5px solid var(--mo)}.xz button{background:none;border:0;padding:.3rem .95rem;cursor:pointer;font-size:.92rem}.xz button+button{border-left:1.5px solid var(--mo)}.xz button[aria-pressed=true]{background:var(--mo);color:var(--bai)}.xz button:hover:not([aria-pressed=true]){background:var(--tie)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2.4rem 2.6rem}.duo h3{font:400 1.3rem/1.5 var(--ke)}.duo .s{font-size:.86rem;line-height:1.65;color:var(--hui);margin:.15rem 0 .5rem}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--bai);color:var(--mo);border:1.5px solid var(--mo);padding:.45rem .75rem;font-size:.84rem;line-height:1.65;max-width:280px;font-variant-numeric:tabular-nums}.tip b{font-weight:600}.tip i{display:inline-block;width:.75em;height:.75em;margin-right:.4em}
+.jie{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 2rem;padding-top:5.5rem;padding-bottom:4.5rem}.jie a{text-decoration:none;border-top:3px solid var(--mo);padding:.9rem 0 1.4rem;display:block}.jie a:hover{border-color:var(--zhu)}.jie b{font:400 1.7rem/1.3 var(--ke);display:block}.jie span{font-size:.93rem;line-height:1.75;display:block;margin-top:.4rem}
+footer{border-top:1.5px solid var(--xian);margin-top:4rem;padding:1.4rem 0 2.4rem;font-size:.86rem;color:var(--hui);line-height:1.8}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}th{font-weight:500;text-align:left;border-bottom:1.5px solid var(--mo);padding:.35rem .6rem .35rem 0}td{border-bottom:1px solid var(--xian);padding:.42rem .6rem .42rem 0;vertical-align:top}td.n,th.n{text-align:right}
+.tb{overflow-x:auto}details{margin-top:1rem;font-size:.9rem}summary{cursor:pointer;color:var(--hui)}
+.sou{width:100%;max-width:26rem;border:0;border-bottom:1.5px solid var(--mo);background:none;padding:.4rem 0;border-radius:0}.sou::placeholder{color:var(--hui)}
+@media(max-width:820px){body{font-size:16px}.top{flex-wrap:wrap;gap:.7rem 1.2rem}.top nav{order:3;width:100%;gap:1.25rem}.yin{grid-template-columns:1fr;padding-top:2rem}
+.zhang{grid-template-columns:minmax(0,1fr);padding-top:3.6rem}.zhang>*,.zhang>h2{grid-column:1}.zhang>h2{writing-mode:horizontal-tb;position:static;grid-row:auto;font-size:2rem;margin-bottom:.7rem}.wen{grid-template-columns:1fr;gap:1.2rem 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+@media(max-width:640px){.kuan{display:none}}
+.kes{display:grid;grid-template-columns:minmax(0,27rem) minmax(0,1fr);gap:2rem 3.5rem;align-items:start}
+.kes canvas{width:100%;height:auto;display:block}
+.kf label{display:block;margin:0 0 .3rem}.kf p{margin-top:0}
+.kf textarea,.kf input{width:100%;max-width:26rem;border:1.2px solid var(--mo);background:var(--zhi,#f0f3f1);border-radius:0;padding:.55rem .7rem;font:inherit;color:inherit;margin-bottom:1.1rem;resize:vertical;display:block}
+.kf textarea{font:400 1.35rem/1.6 var(--ke)}
+.kb{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.3rem 0 .6rem}.kb button{font:inherit;border:1.2px solid var(--mo);background:var(--mo);color:#eef1f0;padding:.5rem 1.2rem;border-radius:0;cursor:pointer}.kb button+button{background:none;color:var(--mo)}.kb button:hover{background:var(--zhu);border-color:var(--zhu);color:#eef1f0}
+@media(max-width:820px){.kes{grid-template-columns:1fr}}

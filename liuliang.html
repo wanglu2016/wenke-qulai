@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流量｜文科去来</title>
+<meta name="description" content="文科一年写多少，哪些门类在涨，哪些在落。一千四百七十九个文科题目的水位，可以搜索。"><meta property="og:title" content="流量｜文科去来"><meta property="og:description" content="文科一年写多少，哪些门类在涨，哪些在落。一千四百七十九个文科题目的水位，可以搜索。"><meta property="og:image" content="https://wanglu2016.github.io/wenke-qulai/assets/preview.jpg"><meta name="theme-color" content="#e3e8e6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/app.css"></head>
+<body data-p="liuliang">
+<main>
+<section class="wrap yin"><h2>每天写出七千五百篇，<br>没有人读得过来。</h2>
+<div><p>1950 年，全世界登记在册的文科论文和著作一年 4.6 万件，一位用功的教授大致知道同行都在写什么。2025 年是 274 万件，平均每天七千五百件，是当年的五十九倍。</p>
+<p>水是大了。这一页看它大在哪里：哪些门类在涨，哪些只是在同一条河里往下沉。</p></div></section>
+
+<section class="wrap zhang"><h2>十个门类</h2>
+<p class="jue">1950 年文科里最大的一家是历史，2025 年是商科。</p>
+<div id="sx"></div><div class="duo" id="shi10" style="grid-template-columns:repeat(auto-fit,minmax(min(46%,172px),1fr));gap:1.6rem 1.6rem"></div>
+<div class="wen"><div class="zheng"><p>切到篇数，2020 年以后几乎家家还在涨，唯独历史与考古从 19.0 万件减到 17.3 万件。切到份额，才看得出谁在涨水里往下沉：商业与管理从 1.8% 涨到 5.8%，一家就超过了文学、语言、历史三家之和。</p>
+<p>教育走了一条更怪的路，先沉了四十多年，然后突然抬头，2005 年占 1.6%，2025 年占 4.9%。</p></div>
+<div class="zhu"><p>这一页全用“有 DOI 的成果”这把尺，理由见<a href="index.html">水位</a>一页的论文一节。1950 年代历史一项偏高，有一部分是机器把没有摘要的旧文章误判了进去。</p></div></div></section>
+
+<section class="wrap zhang"><h2>涨与落</h2>
+<p class="jue">水没有流出文科，它在文科里面换了河床。</p>
+<div class="li"><span><i class="k0"></i>文史哲</span><span><i class="k1"></i>社会科学</span><span style="color:var(--hui)">圆越大，2025 年成果越多</span></div>
+<div class="tu" id="zl"></div>
+<div class="wen"><div class="zheng"><p>拿 2023—2025 年的份额除以 2018—2020 年的。五十来个学科里，右边几乎全是蓝的，领头的是国际商务、市场营销、会计、人力资源、教育。左边退得最深的多是朱的：历史剩七成一，哲学剩七成二，古典学剩七成三，文学剩七成七。</p>
+<p>文史哲里只有语言学还在涨。它恰好是离机器最近的那一门。</p></div>
+<div class="zhu"><p>按期刊库的二级学科划分。年均不足一千件的几个小类没有画。份额下降不等于篇数减少：整条河同期涨了三成四，历史的份额剩七成一，篇数只少了半成。</p></div></div>
+<details class="tb" style="margin-top:1.6rem"><summary>看全部学科的表</summary><div id="zlb" style="margin-top:1rem"></div></details></section>
+
+<section class="wrap zhang"><h2>找一个题目</h2>
+<p class="jue">一千四百七十九个文科题目，各有各的水位。</p>
+<div><div><input class="sou" id="q" type="search" placeholder="输入题目，如 佛学、殖民、焦虑、货币" aria-label="搜索文科题目"></div><div id="qx" style="margin-top:1.1rem"></div><div id="qr" class="tb" style="margin-top:1rem" aria-live="polite"></div></div>
+<div class="wen"><div class="zheng"><p>最近五年涨得最猛的，一半和疫情有关，另一半是数字经济、中小企业网络营销、教育里的人工智能。再往下看会碰到印尼和乌克兰：潘查希拉教育、印尼选举、乌克兰法律。今天的社会科学论文里，印尼文是英文之外的第一大语种，占 5.1%，超过了西班牙文和葡萄牙文。</p>
+<p>枯下去的一头，是传记、科学史、经济社会史、文艺复兴文学、法国文学批评、工会与劳工运动。1950 年代它们都是大题目。</p></div>
+<div class="zhu"><p>每条小图是 1950 年以来每五年一段、占同期全部论文的份额，各自按最高点拉满，高矮不能跨行比。题目由 OpenAlex 用机器划分，中文名是译的。</p></div></div></section>
+</main><div id="jie"></div>
+<script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script>
+document.getElementById('jie').outerHTML=JIE('liuliang');
+(()=>{const L=D.lun.x,xs=Array.from({length:76},(_,i)=>1950+i),ord=D.hs.map((n,j)=>[n,j]).sort((a,b)=>L.s[b[1]][75]-L.s[a[1]][75]);let m='p';const hs=[];pick('#sx',[['p','占全部论文的份额'],['n','篇数']],v=>{m=v;hs.forEach(f=>f())},'p');const box=$('#shi10');ord.forEach(([n,j])=>{const d=document.createElement('div'),c=C[D.grp[n]];d.innerHTML=`<h3 style="font-size:1.12rem">${D.nat[n]}</h3><p class="s" style="margin:0"></p><div class="tu"></div>`;box.append(d);hs.push(draw(d.lastChild,(el,w)=>{const v=xs.map((_,i)=>m==='p'?L.s[j][i]:L.s[j][i]*L.n[i]/100),h=96,mx=m==='p'?8.8:480000,X=i=>i*w/75,Y=q=>h-18-(h-22)*Math.min(1,q/mx),s=svg(el,w,h,D.nat[n]);E('path',{d:`M0 ${h-18}L`+v.map((q,i)=>X(i).toFixed(1)+' '+Y(q).toFixed(1)).join('L')+`L${w} ${h-18}Z`,fill:c},s);E('line',{x1:0,x2:w,y1:h-18,y2:h-18,stroke:C[2]},s);E('text',{x:0,y:h-3,'font-size':11.5,fill:HUI},s,'1950');E('text',{x:w,y:h-3,'font-size':11.5,'text-anchor':'end',fill:HUI},s,'2025');
+const F=q=>m==='p'?q.toFixed(1)+'%':jn(q);d.children[1].textContent=`${F(v[0])}，到 ${F(v[75])}`;const cur=E('line',{y1:0,y2:h-18,stroke:C[2],visibility:'hidden'},s),r=E('rect',{width:w,height:h,fill:'transparent'},s),mv=e=>{const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(75,Math.round((e.clientX-b.left)/b.width*75)));cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.setAttribute('visibility','visible');showTip(e,`<b>${1950+i} 年，${D.nat[n]}</b><br>${L.s[j][i].toFixed(2)}%，${jn(L.s[j][i]*L.n[i]/100)}`)};r.addEventListener('pointermove',mv);r.addEventListener('pointerdown',mv);r.addEventListener('pointerleave',()=>{hideTip();cur.setAttribute('visibility','hidden')})}))})})();
+/* 涨落 */
+const av=(a,i,j)=>a.slice(i,j).reduce((x,y)=>x+y,0)/(j-i),SS=D.sheng.map(([n,na,v,q])=>{const a=av(v,68,71),b=av(v,73,76);return{n,na,g:D.grp[na],v,q,a,b,r:b/a}}).sort((a,b)=>b.r-a.r);
+draw('#zl',(el,w)=>{const nar=w<640,A=SS.filter(s=>s.q>4000&&s.n!=='心理综合').map(s=>({...s,R:Math.sqrt(s.q)*(nar?.066:.106)+(nar?3:4)})),lo=Math.log(.68),hi=Math.log(2.75),len=nar?660:w-70,P=r=>(Math.log(r)-lo)/(hi-lo)*len+(nar?34:46),H=nar?800:500,mid=nar?w/2:H/2-14,s=svg(el,w,H,'文科各学科近五年份额的涨落');
+A.forEach((a,i)=>{a.x=a.x0=P(a.r);a.y=mid+(i%2?1:-1)*(i%7)*6});for(let k=0;k<700;k++){if(k<450)A.forEach(a=>{a.x+=(a.x0-a.x)*.12;a.y+=(mid-a.y)*.02});for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const a=A[i],b=A[j],dx=b.x-a.x,dy=b.y-a.y||.1,d=Math.hypot(dx,dy),m=a.R+b.R+2.5;if(d<m){const f=(m-d)/d*.5;a.x-=dx*f*.35;b.x+=dx*f*.35;a.y-=dy*f;b.y+=dy*f}}}
+for(const t of [.7,.8,.9,1,1.2,1.5,2,2.5]){const p=P(t),L={x1:nar?18:p,x2:nar?w-4:p,y1:nar?p:16,y2:nar?p:H-34};E('line',{...L,stroke:t===1?C[2]:XIAN,'stroke-width':t===1?1.6:1,'stroke-dasharray':t===1?'':'2 4'},s);E('text',{x:nar?2:p,y:nar?p-4:H-12,'font-size':12,fill:HUI,'text-anchor':nar?'start':'middle'},s,t===1?(nar?'持平':'持平'):'×'+t)}
+const pl=[];A.forEach(a=>{const cx=nar?a.y:a.x,cy=nar?a.x:a.y,c=E('circle',{cx,cy,r:a.R,fill:C[a.g]},s);hov(c,()=>`<b>${a.n}</b>（${D.nat[a.na]}）<br>份额是五年前的 ${a.r.toFixed(2)} 倍<br>2023—2025 年均 ${jn(a.q)}`);const nm=a.n.replace('与国际关系','').replace('组织行为与','').replace('与表演艺术','艺术').replace('与科学哲学','').replace('与创新管理','管理'),z=Math.min(nar?13:15,a.R*1.75/Math.max(2,nm.length>4?Math.ceil(nm.length/2):nm.length));if(z>=10){const ls=nm.length>4?[nm.slice(0,Math.ceil(nm.length/2)),nm.slice(Math.ceil(nm.length/2))]:[nm];ls.forEach((l,i)=>E('text',{x:cx,y:cy+z*.36+(i-(ls.length-1)/2)*z*1.15,'font-size':z,'text-anchor':'middle',fill:BAI,'pointer-events':'none'},s,l))}else{const hw=nm.length*6.2+2;for(const[tx,ty,an]of[[cx,cy-a.R-5,'middle'],[cx,cy+a.R+14,'middle'],[cx-a.R-4,cy+4,'end'],[cx+a.R+4,cy+4,'start']]){const l=an==='middle'?tx-hw:an==='end'?tx-2*hw:tx,b={l,r:l+2*hw,t:ty-11,b:ty+3};if(b.l<0||b.r>w)continue;const hit=A.some(o=>{const ox=nar?o.y:o.x,oy=nar?o.x:o.y,qx=Math.max(b.l,Math.min(ox,b.r)),qy=Math.max(b.t,Math.min(oy,b.b));return Math.hypot(ox-qx,oy-qy)<o.R+1})||pl.some(o=>b.l<o.r&&b.r>o.l&&b.t<o.b&&b.b>o.t);if(!hit){pl.push(b);E('text',{x:tx,y:ty,'font-size':12,'text-anchor':an,fill:C[2],'pointer-events':'none'},s,nm);break}}}});
+if(!nar){E('text',{x:P(.68)-40,y:26,'font-size':19,class:'kz'},s,'落');E('text',{x:w-6,y:26,'font-size':19,class:'kz','text-anchor':'end'},s,'涨')}});
+const spark=(v,c,w=110,h=26)=>{const m=Math.max(...v)||1;return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="M0 ${h}L${v.map((q,i)=>(i*w/(v.length-1)).toFixed(1)+' '+(h-1-(h-3)*q/m).toFixed(1)).join('L')}L${w} ${h}Z" fill="${c}"/></svg>`};
+$('#zlb').innerHTML='<table><thead><tr><th>学科</th><th class="kuan">门类</th><th>1950—2025 份额</th><th class="n">2018—2020<br>每万篇</th><th class="n">2023—2025<br>每万篇</th><th class="n">倍数</th></tr></thead><tbody>'+SS.map(s=>`<tr><td>${s.n}</td><td class="kuan">${D.nat[s.na]}</td><td>${spark(s.v,C[s.g])}</td><td class="n">${s.a.toFixed(1)}</td><td class="n">${s.b.toFixed(1)}</td><td class="n">${s.r.toFixed(2)}</td></tr>`).join('')+'</tbody></table>';
+/* 题目 */
+(()=>{const T=D.ti.map(t=>{const p=t[4].map((q,i)=>q/D.t5[i]*1e4),mx=Math.max(...p),i=p.indexOf(mx);return{z:t[0],e:t[1],n:t[2],c:t[4],p,i,mx,l:p[14],b:(p[14]+.02)/(p[12]+.02),d:p[14]/mx,sum:t[4].reduce((a,b)=>a+b)}}),per=i=>1950+i*5,q=$('#q'),out=$('#qr');
+const show=(A,why)=>{out.innerHTML=A.length?`<table><thead><tr><th>题目</th><th class="kuan">门类</th><th>1950—2025</th><th class="kuan">最高水位</th><th class="n">2020 年以来成果</th></tr></thead><tbody>${A.map(t=>`<tr><td>${t.z}<br><span style="color:var(--hui);font-size:.8rem">${t.e}</span></td><td class="kuan">${D.nat[t.n]}</td><td>${spark(t.p,C[D.grp[t.n]],130,30)}</td><td class="kuan">${t.i===14?'就是现在':per(t.i)+'—'+(per(t.i)+4)+' 年'}${t.i===14?'':`，如今剩 ${Math.round(100*t.d)}%`}</td><td class="n">${jn(t.c[14])}</td></tr>`).join('')}</tbody></table>${why||''}`:'<p style="color:var(--hui)">没有找到。换个短一点的词试试，也可以输英文。</p>'};
+const back=T.filter(t=>t.c[14]>4000).map(t=>{let best=0,lo=0;for(let a=0;a<12;a++)for(let b=a+2;b<13;b++){const r=1-t.p[b]/t.p[a];const up=t.p[14]/t.p[a];if(t.c[a]>250&&r>.4&&up>.95&&r>best)best=r}return{...t,bk:best}}).filter(t=>t.bk).sort((a,b)=>b.bk-a.bk);
+const S={up:()=>T.filter(t=>t.c[14]>5000).sort((a,b)=>b.b-a.b).slice(0,12),dn:()=>T.filter(t=>t.sum>15000&&t.i>0).sort((a,b)=>a.d-b.d).slice(0,12),bk:()=>back.slice(0,12),big:()=>T.slice().sort((a,b)=>b.l-a.l).slice(0,12)};let cur='bk';window.__bk=back;
+pick('#qx',[['bk','枯了又涨回来的'],['up','近五年涨得最猛的'],['dn','枯得最深的'],['big','眼下最大的']],v=>{q.value='';show(S[v]())},'bk');q.addEventListener('input',()=>{let k=q.value.trim().toLowerCase();k=({佛教:'佛学',佛:'佛学',儒学:'中国历史与哲学',儒家:'中国历史与哲学',儒:'中国历史与哲学',道家:'中国历史与哲学',道教:'中国历史与哲学',孔子:'中国历史与哲学',汉学:'中国'})[k]||k;$$('#qx button').forEach(b=>b.setAttribute('aria-pressed',false));if(!k){show(S.bk());$('#qx button').setAttribute('aria-pressed',true);return}show(T.filter(t=>t.z.toLowerCase().includes(k)||t.e.toLowerCase().includes(k)).sort((a,b)=>b.sum-a.sum).slice(0,30))});show(S.bk())})();
+</script></body></html>

@@ -1,7 +1,6 @@
 name: 取数·年鉴
 on:
   workflow_dispatch:
-  push: { branches: [main], paths: ['.github/workflows/nianjian.yml', 'tools/qushu/nianjian.py'] }
 permissions: { contents: write }
 jobs:
   one:

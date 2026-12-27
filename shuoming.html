@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>说明｜文科去来</title>
+<meta name="description" content="数据来源、口径、算法、许可，以及这些尺子不准的地方。"><meta property="og:title" content="说明｜文科去来"><meta property="og:description" content="数据来源、口径、算法、许可，以及这些尺子不准的地方。"><meta property="og:image" content="https://wanglu2016.github.io/wenke-qulai/assets/preview.jpg"><meta name="theme-color" content="#e3e8e6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/app.css"></head>
+<body data-p="shuoming">
+<main>
+<section class="wrap yin"><h2>尺子的来历，<br>和它不准的地方。</h2>
+<div><p>这里写明每个数字从哪里来、怎样算、哪里靠不住。计算用的程序和中间数据都在<a href="https://github.com/wanglu2016/wenke-qulai">仓库</a>里，可以照着重算。</p>
+<p>文中的“文科”指文史哲加社会科学。“文史哲”包含历史、考古、语言、文学、哲学、宗教、艺术；“社会科学”包含心理学、教育、商科、经济、法律、政治、社会、人类、传播。心理学、商科算不算文科，各国各校说法不同，网站因此处处把两部分分开画，可以自己加减。</p></div></section>
+<section class="wrap zhang"><h2>数据</h2><div class="tb"><table><thead><tr><th style="width:9em">用在哪里</th><th style="width:28%">来源</th><th class="kuan" style="width:8.5em">许可</th><th>怎样算</th></tr></thead><tbody><tr><td>历史记住的学者</td><td>维基数据（Wikidata），2026 年 12 月</td><td class="kuan">CC0</td><td>职业落在一百来种学问行当里、有生年、有五种以上语言版本维基条目的人，按生年加四十归入年代。每点是前后若干年合并的滑动窗口，年代越早窗口越宽。一人兼两业计两次。</td></tr><tr><td>历代书目</td><td>维基文库《汉书》《隋书》《旧唐书》《新唐书》《宋史》《明史》各志与《四库全书总目》</td><td class="kuan">原书公有领域</td><td>取每一小类末尾的部数（汉志为家数）。兵、农、医、天文历算归“技艺”，五行、占卜、形法之类归“术数”，其余为经史子集。</td></tr><tr><td>国会图书馆藏书</td><td>美国国会图书馆 MARC 分发数据，图书全集</td><td class="kuan">公有领域</td><td>1054 万条记录，按索书号首字母分学科，按出版年代排列；97 万条没有分类号，未计入。</td></tr><tr><td>论文、引用</td><td>OpenAlex 全库，2026 年 12 月</td><td class="kuan">CC0</td><td>按机器划定的主题（4516 个，用到 4403 个）归入三十个门类。“有 DOI 的”指被 Crossref 收录的；“核心来源”用 OpenAlex 标注的莱顿大学 CWTS 名单。</td></tr><tr><td>专利、新闻、推特、基金</td><td>SciSciNet v2（西北大学）</td><td class="kuan">CC BY</td><td>论文与各类用处的链接表，按论文主题归类。取 2000—2020 年发表的论文。</td></tr><tr><td>维基百科引文</td><td>七种语言维基百科 2026 年的全站转储</td><td class="kuan">CC BY-SA</td><td>抽出条目里全部 DOI，与 OpenAlex 对上后归类。同一条目重复引用只计一次。</td></tr><tr><td>政策文件</td><td>Fang、Dudek、Noyons、Costas，arXiv 2407.09854</td><td class="kuan">引用论文数字</td><td>没有自己重算，用的是论文公布的比例。</td></tr><tr><td>中国学生</td><td>《北京大学教育评论》2011 年第 2 期；教育部与国家统计局《中国统计年鉴》</td><td class="kuan">引用数字</td><td>1960 年以前含人文、财经、政法等；1997 年以后是普通本科在校生，含哲学、经济学、法学、教育学、文学、历史学、管理学、艺术学。</td></tr><tr><td>美国学位</td><td>NCES《教育统计摘要》表 322.10</td><td class="kuan">公有领域</td><td>学士学位。三门老文科为英语文学、外国语言文学、哲学与宗教。</td></tr><tr><td>各国毕业生</td><td>联合国教科文组织统计所（UIS）</td><td class="kuan">CC BY-SA 3.0 IGO</td><td>“艺术与人文”毕业生占全部高校毕业生。取长期有数的四十国，缺的年份按前后年内插，每年取中位数。</td></tr><tr><td>ChatGPT 用途</td><td>Chatterji 等，NBER 工作论文 34255</td><td class="kuan">引用数字</td><td>个人用户的对话抽样分类。</td></tr></tbody></table></div></section>
+<section class="wrap zhang"><h2>毛病</h2>
+<div class="wen" style="margin-top:0"><div class="zheng">
+<p><b>最大的一处：2021 年底的断层。</b>OpenAlex 的底子来自微软学术。微软学术 2021 年底停办以后，没有 DOI 的论文、学位论文、地方刊物不再大批收入，文科受的影响比理工大得多。直接用全库数，会得出“文科论文 2020 年以后大跌”的结论。这个网站讲论文的涨落，以只数 DOI 的口径为准；题刻页的石鱼一节两种口径都列了。</p>
+<p><b>机器归类会错。</b>没有摘要的旧文章，机器只能看题目猜，常常猜成历史。1950 年以前错得太多，所以不画。1950 到 1970 年代的历史、考古两项仍然偏高。引用最多的著作里，《精神障碍诊断与统计手册》被归进哲学，模糊集论文被归进管理学，灌溉一页里，文理往来的几张图剔去了最容易混入的科学史、博物馆学等五类，著作清单逐条看过；别处没有剔。</p>
+<p><b>英文偏重。</b>中文期刊大多不在 OpenAlex 里，也没有 Crossref 的 DOI。中国的人文学科在“论文”这把尺上几乎是隐身的。全世界的文科都比这里画的大，中国的尤其如此。</p>
+<p><b>书吃亏。</b>引文数据主要来自论文。写在书里的引用、对书的引用都数得不全，文史哲吃亏最多。维基百科一项只数带 DOI 的引文，直接引书的不算。</p>
+<p><b>国会图书馆不收全部理工书。</b>临床医学由国立医学图书馆收，农业由国立农业图书馆收，所以藏书一节里理工农医偏低。</p>
+<p><b>名人是西方眼里的名人。</b>维基数据的条目以欧美人居多，门槛设在五种语言，已经照顾了非英语地区，偏差仍然很大。古代的份额只宜看大势。</p>
+<p><b>分家的年份是一种说法。</b>一门学问什么时候独立，可以举出许多不同的标志。分流图只取其中看得见、查得到的一件，写在每一股水的说明里。</p>
+<p><b>两段中国数据不能相接。</b>1960 年以前和 1997 年以后的“文科”范围不同，图上断开。1949 到 1957 年的数字见于多篇研究，没有找到原始统计表。</p></div></div></section>
+<section class="wrap zhang"><h2>没有做的</h2><div class="wen" style="margin-top:0"><div class="zheng">
+<p>文科教师的人数、经费、课时也该量，各国的统计口径差得太远，没有做。中文期刊的全量数据没有公开的来源，也没有做。影响一节只能量到留下引用痕迹的影响。一个人年轻时读过一本小说，后来做了一个决定，这样的影响没有尺子。</p></div></div></section>
+<section class="wrap zhang"><h2>许可</h2><div class="wen" style="margin-top:0"><div class="zheng"><p>程序用 MIT 许可，文字和图用 CC BY 4.0，数据各依原来的许可。标题字体是朱雀仿宋，正文字体是思源黑体，都用 SIL 开放字体许可。拓片的麻点、水尺、石鱼由程序画成，没有使用白鹤梁题刻的实物照片。石梁与题刻的数字据涪陵白鹤梁的公开介绍。</p></div></div></section>
+</main><div id="jie"></div>
+<script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script>document.getElementById('jie').outerHTML=JIE('shuoming');</script></body></html>
